@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sua carta, seu papel · Enactus Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFC222;--sombra:#C88A12;--gray:#515356;--ink:#0E0E0F;--ink2:#17171A;--line:#2A2A2E;--muted:#9A9AA0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:#fff;font-family:Roboto,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit}
+a{color:inherit}
+
+/* ===== APP SHELL: uma tela só ===== */
+.app{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate}
+.app:before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(55% 45% at var(--lx,82%) var(--ly,42%),rgba(255,194,34,.10),transparent 70%),
+  radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px)}
+header img{height:38px;width:auto;display:block}
+.link{font-family:Roboto,sans-serif;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:var(--gold);border-radius:99px;padding:11px 20px;transition:.2s}.link:hover{transform:translateY(-1px)}
+.link span{width:28px;height:1.5px;background:var(--gold);transition:width .3s}
+.link:hover span{width:44px}
+
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center;padding:0 clamp(20px,4vw,56px) 12px}
+
+/* ===== TEXTO ===== */
+.intro .eyebrow{display:flex;align-items:center;gap:12px;font-family:Roboto,sans-serif;font-weight:600;font-size:13px;color:var(--gold);letter-spacing:.5px}
+
+h1{font-family:Roboto,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(40px,5.4vw,92px);line-height:.92;letter-spacing:-.035em;margin:0}
+.m{color:var(--gold)}
+h1 em{font-style:normal;color:var(--gold);display:block}
+.intro p{font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#c9c9ce;max-width:420px;margin:26px 0 0}
+.actions{display:flex;align-items:center;gap:18px;margin-top:34px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;font-family:Roboto,sans-serif;font-weight:700;font-size:15px;background:var(--gold);color:var(--ink);padding:16px 26px;border-radius:99px;display:inline-flex;align-items:center;gap:10px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,194,34,.25)}
+.btn:focus-visible,.tile:focus-visible,.ghost:focus-visible,.close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.progress{display:flex;align-items:center;gap:12px;font-family:Roboto,sans-serif;font-weight:600;font-size:14px;color:var(--muted)}
+.bar{width:110px;height:4px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+/* ===== BARALHO ===== */
+.deck{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);width:100%;max-width:calc((100svh - 190px) / 3 * .75 * 6 + 70px);justify-self:end}
+.tile{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,#1c1c20,#121214);border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,opacity .4s,box-shadow .35s;opacity:0;transform:translateY(24px) scale(.96);animation:deal .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes deal{to{opacity:1;transform:none}}
+.tile svg{width:56%;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transition:transform .4s,filter .4s,opacity .3s}
+.tile:hover svg,.tile.pulse svg{opacity:1}
+
+.tile .no{position:absolute;left:10px;top:8px;font-family:Roboto,sans-serif;font-weight:700;font-size:11px;color:#46464c;transition:color .3s}
+.tile{box-shadow:0 14px 28px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.tile:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,194,34,.2)}
+.tile:hover svg{transform:scale(1.1);filter:drop-shadow(0 0 10px rgba(255,194,34,.5))}
+.tile:hover .no{color:var(--gold)}
+.tile.seen{background:var(--gold);border-color:var(--gold)}
+.tile.seen svg{stroke:var(--ink)}
+.tile.seen .no{color:rgba(0,0,0,.5)}
+.tile.ghosted{opacity:.15!important}
+.tile.pulse svg{animation:glow 1.4s ease-in-out}
+@keyframes glow{40%{filter:drop-shadow(0 0 14px rgba(255,194,34,.9));transform:scale(1.12)}}
+.tile.random{background:transparent;border:1.5px dashed #3a3a40}
+.tile.random .q{font-family:Roboto,sans-serif;font-weight:900;font-size:clamp(24px,2.4vw,38px);color:var(--gold);line-height:1}
+.tile.random small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:Roboto,sans-serif;font-weight:600;font-size:11px;color:var(--muted)}
+.tile.random:hover{border-color:var(--gold);border-style:solid}
+
+.hr{display:flex;align-items:center;gap:10px}
+.snd{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1.5px solid #44444a;transition:.2s}.snd:hover{border-color:#fff}.snd:focus-visible{outline:2px solid #fff;outline-offset:3px}.snd.off .w{display:none}.snd.off{color:#77777d}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px clamp(20px,4vw,56px) 22px;font-family:Roboto,sans-serif;font-weight:500;font-size:13px;color:#7a7a80}
+footer .y{color:var(--gold);font-weight:700}
+footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+
+/* ===== PALCO (carta escolhida) ===== */
+.stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(8,8,9,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.on{opacity:1;pointer-events:auto}
+.big{position:fixed;z-index:60;perspective:1600px;pointer-events:auto}
+.big .inner{position:relative;display:grid;min-height:inherit;width:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.9,.3,1)}
+.big.flip .inner{transform:rotateY(180deg)}
+.big .bk svg{transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.big .bk .col{position:absolute;width:56%;left:22%;top:50%;transform:translateY(-50%) scale(.7);opacity:0;transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.4,1)}
+.big.color .bk svg{opacity:0;transform:scale(1.15)}
+.big.color .bk .col{opacity:1;transform:translateY(-50%) scale(1)}
+.big .face{grid-area:1/1;position:relative;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.big .bk{background:linear-gradient(160deg,#1c1c20,#121214);border:1px solid var(--gold);display:grid;place-items:center}
+.big .bk svg{width:52%;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 18px rgba(255,194,34,.6))}
+.big .fr{transform:rotateY(180deg);background:var(--gold);color:var(--ink);padding:clamp(22px,3.2vh,32px) clamp(22px,2.4vw,30px);display:flex;flex-direction:column;box-shadow:0 40px 120px rgba(255,194,34,.25)}
+.fr .mark{position:absolute;right:-16%;bottom:-12%;width:80%;stroke:rgba(0,0,0,.055);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.fr>*{position:relative}
+.fr .ods em{font-style:italic}
+.fr .head{display:flex;justify-content:space-between;align-items:flex-start}
+.fr .n{font-family:Roboto,sans-serif;font-weight:900;font-size:clamp(56px,8vh,80px);line-height:.78;letter-spacing:-.06em}
+.fr .sym{width:clamp(44px,6vh,56px);stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fr .ods{font-family:Roboto,sans-serif;font-weight:700;font-size:13px;line-height:1.3;margin-top:14px;opacity:.72}
+.fr .pot{margin-top:auto}.fr .pot small{display:block;font-family:Roboto,sans-serif;font-weight:700;font-size:11px;opacity:.6;margin-bottom:8px}
+.fr h2{font-family:Roboto,sans-serif;font-weight:900;font-size:clamp(20px,2.9vh,25px);line-height:1.04;letter-spacing:-.02em;margin:0}
+.fr .info{display:grid;gap:16px;margin-top:20px;padding-top:18px;border-top:2px solid var(--ink)}
+.fr .info small{display:block;font-family:Roboto,sans-serif;font-weight:700;font-size:11px;opacity:.6;margin-bottom:5px}
+.fr .info p{margin:0;font-size:15px;line-height:1.35}.fr .info strong{font-size:16px}
+.fr .info strong{font-weight:700}
+.controls{position:fixed;z-index:70;left:0;right:0;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+.ask{flex-basis:100%;text-align:center;margin:0 0 6px;line-height:1.3;font-family:Roboto,sans-serif;font-weight:700;font-size:16px;color:#fff}
+.controls{flex-direction:column;align-items:center;gap:12px}
+.btns{display:flex;gap:12px;justify-content:center}
+.controls.on{opacity:1;transform:none;pointer-events:auto}
+.ghost{all:unset;cursor:pointer;font-family:Roboto,sans-serif;font-weight:700;font-size:15px;color:#fff;border:1.5px solid #44444a;padding:14.5px 26px;border-radius:99px;transition:.2s}
+.ghost:hover{border-color:#fff}
+.close{all:unset;cursor:pointer;position:fixed;z-index:70;top:20px;right:20px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;opacity:0;transition:.3s;pointer-events:none}
+.close.on{opacity:1;pointer-events:auto}
+.close:hover{background:#ffffff26}
+
+/* ===== MOBILE ===== */
+@media (max-width:860px){
+  header{padding:16px 20px}header img{height:30px}
+  main{grid-template-columns:1fr;gap:22px;align-items:start;padding:4px 20px 8px}
+  h1{font-size:clamp(34px,10.5vw,52px);margin-top:14px}
+  .intro p{font-size:16px;margin-top:14px}
+  .intro p .long{display:none}
+  .actions{margin-top:18px;gap:14px}
+  .btn{padding:13px 20px;font-size:14px}
+  .deck{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;max-width:none;justify-self:stretch}
+  .tile{border-radius:10px}
+  .tile .no{left:6px;top:4px;font-size:9px}
+  .tile.random small{display:none}
+  footer{font-size:13px;padding:12px 20px 18px}
+  .fr .info p{font-size:14.5px}
+  .big .fr{padding:22px 22px 24px}
+  .fr .n{font-size:52px}.fr .sym{width:42px}
+  .fr h2{font-size:21px}
+  .fr .info{margin-top:16px;padding-top:14px;gap:12px}
+  .ask{font-size:15px;padding:0 8px}
+  .controls .ghost,.controls .btn{white-space:nowrap;font-size:14px;padding:14px 10px}
+  .controls{padding:0 20px}.btns{width:100%;max-width:360px}.btns>*{flex:1;justify-content:center;text-align:center}
+  .ghost,.controls .btn{flex:1;justify-content:center;text-align:center}
+}
+@media (max-width:860px){.veil{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,8,9,.88)}}
+.big{will-change:transform}
+.big.tighter .fr .mark{display:none}.big.tighter .fr .n{font-size:38px}.big.tighter .fr .sym{width:34px}.big.tighter .fr h2{font-size:18px}.big.tighter .fr .info p{font-size:13px}.big.tighter .fr .pot small,.big.tighter .fr .info small{margin-bottom:3px}
+.big.tight .fr{padding:18px 20px 20px}.big.tight .fr .n{font-size:44px}.big.tight .fr h2{font-size:19px}.big.tight .fr .info{margin-top:12px;padding-top:12px;gap:10px}.big.tight .fr .info p{font-size:13.5px}.big.tight .fr .ods{margin-top:10px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tile{opacity:1;transform:none}}
+
+/* ===== JOGO ===== */
+.game{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(15px,1.3vw,18px);color:var(--gold);border:1.5px solid var(--gold);border-radius:99px;padding:8px 16px 8px 12px;margin-bottom:20px}
+.game svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hud .game{margin:0;font-size:14px;padding:6px 12px 6px 9px}.hud .game svg{width:16px;height:16px}
+.screen{display:none}.screen.on{display:block}
+main.screen.on{display:grid}
+.card{background:linear-gradient(160deg,#1c1c20,#141417);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.form{display:grid;gap:16px;max-width:440px;justify-self:end;width:100%}
+.form h2{margin:0 0 4px;font-weight:900;font-size:22px;letter-spacing:-.01em}
+.form p.sub{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.45}
+.field{display:grid;gap:7px}
+.field label{font-weight:700;font-size:13px;color:#d7d7dc}
+.field input,.field select{all:unset;display:block;box-sizing:border-box;width:100%;height:50px;padding:0 16px;border-radius:12px;background:#0f0f11;border:1.5px solid #34343a;color:#fff;font-size:16px;transition:border-color .2s}
+.field select{display:block;line-height:47px;padding-top:0;padding-bottom:0;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFC222' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+.field select option{background:#17171a;color:#fff}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field.err input,.field.err select{border-color:#ff8a8a}
+.field .msg{font-size:13px;color:#ff9b9b;min-height:0}
+.fine{font-size:12.5px;color:#8c8c93;line-height:1.45;margin:0}
+.form .btn{justify-content:center;margin-top:4px}
+/* quiz */
+.qwrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:calc(100svh - 170px)}
+.hudw{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.who{font-weight:700;font-size:14px;color:#d7d7dc}.who span{color:var(--muted);font-weight:500}
+.pts{font-weight:900;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.pts small{font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+.prog{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 6px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.qcard{position:relative;aspect-ratio:3/4;width:min(100%,340px);justify-self:center;border-radius:22px;background:linear-gradient(160deg,#1c1c20,#121214);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);animation:deal .45s cubic-bezier(.2,.8,.2,1) both}
+.qcard svg{width:58%;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.qcard .no{position:absolute;left:16px;top:12px;font-weight:700;font-size:13px;color:#5a5a62}
+.qcard .timer{position:absolute;left:16px;right:16px;bottom:16px;height:3px;border-radius:9px;background:#2a2a2e;overflow:hidden}
+.qcard .timer i{display:block;height:100%;background:var(--gold);transform-origin:left}
+.qcard.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.qside h3{margin:0;font-weight:900;font-size:clamp(26px,3vw,40px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
+.qside h3 .m{display:inline}
+.qside p.hint{margin:10px 0 22px;color:var(--muted);font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:14px;border:1.5px solid #34343a;background:#141417;font-weight:700;font-size:16px;transition:border-color .2s,background .2s,transform .2s}
+.opt b{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#26262b;color:#cfcfd4}
+.opt:hover:not([disabled]){border-color:var(--gold);transform:translateX(4px)}
+.opt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.opt.right{border-color:var(--gold);background:rgba(255,194,34,.12)}
+.opt.right b{background:var(--gold);color:var(--ink)}
+.opt.wrong{border-color:#5a5a60;opacity:.55;text-decoration:line-through}
+.opt[disabled]{cursor:default}
+.feedback{min-height:24px;margin-top:14px;font-weight:700;font-size:15px;color:#d7d7dc}
+.feedback .y{color:var(--gold)}
+.float{position:fixed;z-index:90;font-weight:900;font-size:34px;color:var(--gold);pointer-events:none;animation:float 1.1s ease-out forwards;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+@keyframes float{from{opacity:0;transform:translateY(10px) scale(.8)}20%{opacity:1;transform:none}to{opacity:0;transform:translateY(-60px)}}
+/* fim */
+.endwrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);align-items:start}
+.score .big-n{font-weight:900;font-size:clamp(64px,8vw,120px);line-height:.85;letter-spacing:-.05em;color:var(--gold);font-variant-numeric:tabular-nums}
+.score .lbl{font-weight:700;color:var(--muted);font-size:14px;margin-top:8px}
+.score h3{margin:24px 0 0;font-weight:900;font-size:clamp(24px,2.6vw,34px);line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+.score p{color:#c9c9ce;margin:12px 0 22px;font-size:16px;line-height:1.5}
+.score .row{display:flex;gap:12px;flex-wrap:wrap}
+.rank .tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{all:unset;cursor:pointer;padding:10px 18px;border-radius:99px;border:1.5px solid #3a3a40;font-weight:700;font-size:14px;color:#d7d7dc}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rank ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rank li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:#141417;border:1px solid #232327;font-size:15px}
+.rank li .p{font-weight:900;color:#77777d;text-align:center}
+.rank li:nth-child(-n+3) .p{color:var(--gold)}
+.rank li .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank li .nm small{color:var(--muted);font-weight:500;margin-left:6px}
+.rank li .sc{font-weight:900;font-variant-numeric:tabular-nums}
+.rank li.me{border-color:var(--gold);background:rgba(255,194,34,.10)}
+.rank .note{font-size:13px;color:#8c8c93;margin:12px 0 0;line-height:1.45}
+.rank .mypos{font-weight:700;font-size:15px;margin:0 0 12px;color:#d7d7dc}.rank .mypos b{color:var(--gold)}
+.belt{grid-column:1/-1;margin-top:10px;min-width:0}
+.endwrap>*{min-width:0}.lane{max-width:100%}
+.belt h4{margin:0 0 14px;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:-.01em}
+.belt h4 span{color:var(--muted);font-weight:500;text-transform:none;font-size:14px;margin-left:8px}
+.lane{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:14px 0}
+.track{display:flex;gap:16px;width:max-content;animation:run var(--dur,40s) linear infinite}
+.lane:hover .track,.lane:focus-within .track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.mini{all:unset;cursor:pointer;flex:none;width:150px;aspect-ratio:3/4;border-radius:16px;background:var(--gold);color:var(--ink);padding:14px;box-sizing:border-box;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
+.mini:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 24px 40px -16px rgba(255,194,34,.35)}
+.mini:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mini .n{font-weight:900;font-size:38px;line-height:.85;letter-spacing:-.05em}
+.mini svg{width:46px;margin-top:auto;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mini em{font-style:italic;font-weight:700;font-size:12.5px;line-height:1.2;margin-top:8px}
+.empty{color:var(--muted);font-size:15px}
+.dbstat{font-size:12px;color:#6c6c72}
+@media (max-width:860px){
+  .form{justify-self:stretch;max-width:none}
+  .qwrap{grid-template-columns:1fr;gap:18px;min-height:0;padding-top:6px}
+  .qcard{width:min(46vw,180px)}.qcard .timer{bottom:12px}
+  .qside h3{font-size:24px}.hud .game{display:none}.qside p.hint{margin:6px 0 14px}
+  .opt{padding:13px 14px;font-size:15px}
+  .endwrap{grid-template-columns:1fr}
+  .mini{width:120px;padding:11px}.mini .n{font-size:30px}.mini svg{width:36px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="https://enactus.org.br/" target="_blank" rel="noopener" aria-label="Enactus Brasil, abrir site"><img src="logo.webp" width="140" height="75" fetchpriority="high" alt="Enactus Brasil"></a>
+    <a class="link" href="https://enactus.org.br/" target="_blank" rel="noopener">Saiba mais</a>
+  </header>
+
+  <!-- 1. CADASTRO -->
+  <main class="screen on" id="s-login">
+    <section class="intro">
+      <h1>Sua carta, <em>seu papel</em></h1>
+      <p>Faça o login e descubra para que<span class="m">(m)</span> serve sua educação.</p>
+    </section>
+    <form class="form card" id="form" novalidate>
+      <div><h2>Entre no jogo</h2><p class="sub">Quanto mais rápido você acerta, mais pontos.</p></div>
+      <div class="field" id="f-name"><label for="name">Como quer ser chamado(a)?</label><input id="name" autocomplete="nickname" maxlength="24" placeholder="Bel"><span class="msg" aria-live="polite"></span></div>
+      <div class="field" id="f-email"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="80" placeholder="voce@email.com"><span class="msg" aria-live="polite"></span></div>
+      <div class="field" id="f-uf"><label for="uf">Estado</label><select id="uf"><option value="">Selecione</option></select><span class="msg" aria-live="polite"></span></div>
+      <p class="fine">Seu nome e seu estado aparecem no ranking. Seu email fica visível só para a Enactus, que pode usá-lo para falar com você sobre o programa.</p>
+      <button class="btn" type="submit">Começar o jogo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </main>
+
+  <!-- 2. QUIZ -->
+  <section class="screen" id="s-quiz" aria-label="Quiz">
+    <div class="hudw"><div class="hud"><div class="who" id="who"></div><div class="pts" aria-live="polite"><span id="pts">0</span><small id="qn">1/17</small></div></div>
+    <div class="prog"><i id="progbar"></i></div></div>
+    <div class="qwrap">
+      <div class="qcard" id="qcard"></div>
+      <div class="qside">
+        <h3>Qual ODS esse símbolo representa?</h3>
+        <p class="hint">Acertou, ganha a carta. Responda antes do tempo acabar.</p>
+        <div class="opts" id="opts"></div>
+        <div class="feedback" id="fb" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FIM -->
+  <section class="screen" id="s-end" aria-label="Resultado">
+    <div class="endwrap">
+      <div class="score">
+        <div class="big-n" id="endpts">0</div>
+        <div class="lbl" id="endinfo"></div>
+        <h3>Para que<span class="m">(m)</span> serve <span class="m">sua educação?</span></h3>
+        <p id="endmsg"></p>
+        <div class="row"><a class="btn" href="https://enactus.org.br/" target="_blank" rel="noopener">Quero participar</a><button class="ghost" id="again">Jogar de novo</button></div>
+      </div>
+      <div class="rank card">
+        <div class="tabs" role="tablist"><button class="tab" role="tab" id="t-uf" aria-selected="true"></button><button class="tab" role="tab" id="t-br" aria-selected="false">Brasil</button></div>
+        <p class="mypos" id="mypos"></p>
+        <ol id="ranklist"></ol>
+        <p class="note" id="ranknote"></p>
+      </div>
+      <div class="belt">
+        <h4>Suas cartas <span id="beltinfo"></span></h4>
+        <div class="lane"><div class="track" id="track"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Impacto positivo <b class="y">nos</b> estudantes e <b class="y">por meio</b> dos estudantes.</span>
+    <span><a href="https://www.instagram.com/enactusbrasil/" target="_blank" rel="noopener">@enactusbrasil</a> · <a href="https://enactus.org.br/" target="_blank" rel="noopener">enactus.org.br</a></span>
+  </footer>
+</div>
+
+<div class="veil" id="veil"></div>
+<button class="close" id="close" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="controls" id="controls">
+  <p class="ask" id="ask"></p>
+  <div class="btns" id="btns"></div>
+</div>
+
+<script>
+
+const O=[["1", "Erradicação da pobreza", "Você não se acostuma com o que todo mundo já normalizou.", "Famílias que vivem com menos do que o básico.", "Crie negócios sociais que geram renda, não só ajuda pontual."], ["2", "Fome zero", "Você percebe quando alguém ao redor não está bem.", "Quem não sabe se vai ter a próxima refeição.", "Conecte quem produz comida a quem mais precisa dela."], ["3", "Saúde e bem-estar", "Você é quem cuida, mesmo quando ninguém pede.", "Quem não tem acesso a cuidado quando mais precisa.", "Leve saúde e bem-estar pra onde o sistema não chega."], ["4", "Educação de qualidade", "Você sabe que uma chance de aprender muda tudo.", "Quem nunca teve alguém que acreditasse nele.", "Transforme o que você aprende em aula em oportunidade pra outras pessoas."], ["5", "Igualdade de gênero", "Você não pede licença pra ocupar o seu espaço.", "Mulheres e meninas que ainda são silenciadas.", "Lidere projetos que dão voz, renda e autonomia a elas."], ["6", "Água potável", "Você valoriza o essencial, até o que ninguém vê.", "Quem ainda vive sem água limpa na torneira.", "Desenvolva soluções simples que mudam o dia a dia de uma comunidade."], ["7", "Energia limpa", "Você é a energia que tira as coisas do lugar.", "Comunidades que ainda vivem no escuro.", "Transforme inovação em energia limpa e acessível."], ["8", "Trabalho decente", "Você não espera a oportunidade: você cria.", "Quem procura um trabalho com dignidade.", "Empreenda com propósito e gere oportunidades de verdade."], ["9", "Inovação", "Você olha um problema e já imagina a solução.", "Lugares onde o futuro ainda não chegou.", "Tire suas ideias do papel e teste no mundo real."], ["10", "Menos desigualdade", "Você se incomoda quando alguém fica pra trás.", "Quem nasceu com menos chances que os outros.", "Abra caminhos pra quem nunca teve as mesmas portas."], ["11", "Cidades sustentáveis", "Você sente que a sua rua também é responsabilidade sua.", "Quem vive nas periferias das grandes cidades.", "Comece a transformação pelo seu próprio bairro."], ["12", "Consumo responsável", "Você questiona de onde as coisas vêm e pra onde vão.", "As próximas gerações, que vão herdar nossas escolhas.", "Crie negócios que reaproveitam em vez de desperdiçar."], ["13", "Ação climática", "Você sabe que o tempo de agir é agora.", "Quem já sente na pele os efeitos do clima.", "Transforme sua urgência em projetos com impacto real."], ["14", "Vida na água", "Você defende o que muita gente nem enxerga.", "Rios, mares e as comunidades que vivem deles.", "Desenvolva projetos que protegem a vida na água."], ["15", "Vida terrestre", "Você cresce sem esquecer de onde veio.", "Florestas e os povos que dependem delas.", "Mostre que preservar também pode gerar renda."], ["16", "Paz e justiça", "Você constrói pontes onde outros veem muros.", "Quem ainda espera por justiça.", "Lidere com ética e transforme confiança em impacto."], ["17", "Parcerias", "Você sabe que ninguém muda o mundo sozinho.", "Todo mundo que pode somar na mesma causa.", "Conecte estudantes, empresas e comunidades em rede."]];
+const c=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const fl=[0,72,144,216,288].map(a=>c(24+9*Math.sin(a*Math.PI/180),24-9*Math.cos(a*Math.PI/180),8)).join(' ');
+const P=["M2 44h46 M6 44V24a6 6 0 0 1 12 0v20 M18 44V32a5 5 0 0 1 10 0v12 M28 44V24a6 6 0 0 1 12 0v20 M40 44v-8a4 4 0 0 1 8 0 "+c(12,12,4)+" "+c(23,23,3.5)+" "+c(34,12,4)+" "+c(44,29,3),
+"M4 16h40a20 20 0 0 1 -40 0z",
+"M24 14c-2-6-8-9-13-7c-6 2-8 9-5 15c3 7 12 14 18 22c6-8 15-15 18-22c3-6 1-13-5-15c-5-2-11 1-13 7z",
+"M4 18h28l12 5l-12 5H4z",
+"M8 8h20v6H8z M8 18h20v6H8z "+c(30,33,8)+" M30 41v6 M27 45h6 M36 27l5-5 M38 22h3v3",
+"M24 6L14 18a14 14 0 1 0 20 0z",
+c(24,34,10)+" M24 4v8 M18 6l2 7 M30 6l-2 7 M12 10l4 6 M36 10l-4 6 M7 16l6 4 M41 16l-6 4 M4 22l7 2 M44 22l-7 2",
+"M8 44V28h8v16z M20 44V20h8v24z M32 44V6h8v38z",
+"M18 6h12v14H18z M6 20h12v14H6z M18 20h12v14H18z M30 20h12v14H30z",
+"M8 14h32v7H8z M8 27h32v7H8z",
+"M14 44V18l18-14v40z M24 18h4v4h-4z M24 26h4v4h-4z",
+"M2 24c4-6 10-6 14 0c-4 6-10 6-14 0z M16 24c6-10 24-10 30 0c-6 10-24 10-30 0z",
+"M2 24c10-14 34-14 44 0c-10 14-34 14-44 0z "+c(24,24,10),
+"M4 14l10 10l-10 10z M14 24c8-12 24-12 32 0c-8 12-24 12-32 0z",
+"M24 44V6 M24 14c-4-6-14-5-14 1c0 4 8 5 14-1z M24 14c4-6 14-5 14 1c0 4-8 5-14-1z M24 26c-4-6-14-5-14 1c0 4 8 5 14-1z M24 26c4-6 14-5 14 1c0 4-8 5-14-1z",
+"M12 8c-4 8-2 16 6 20H6c4 8 12 12 20 12c8 0 14-6 14-14V16l4-2l-4-2c-2-3-7-3-8 1v8z",
+fl];
+
+// ===== SOUND DESIGN: papel / origami (sintetizado, sem arquivos) =====
+const SFX=(()=>{let ctx,nb,on=true;
+ const init=()=>{if(ctx)return;ctx=new (window.AudioContext||window.webkitAudioContext)();nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1};
+ const out=()=>{const g=ctx.createGain();g.gain.value=.9;g.connect(ctx.destination);return g};
+ function rustle(t,dur,f0,f1,amp,q=1.2){const s=ctx.createBufferSource();s.buffer=nb;s.playbackRate.value=.8+Math.random()*.4;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+dur*.25);
+  for(let k=1;k<6;k++){const tt=t+dur*.25+dur*.6*k/6;g.gain.linearRampToValueAtTime(amp*(.45+Math.random()*.55),tt)}
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(bp).connect(g).connect(out());s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+ function crease(t,n=3,amp=.35){for(let k=0;k<n;k++){const tt=t+k*(.012+Math.random()*.018);const s=ctx.createBufferSource();s.buffer=nb;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500+Math.random()*2500;const g=ctx.createGain();g.gain.setValueAtTime(amp*(.5+Math.random()*.5),tt);g.gain.exponentialRampToValueAtTime(.0001,tt+.006+Math.random()*.01);s.connect(hp).connect(g).connect(out());s.start(tt,Math.random()*.8);s.stop(tt+.03)}}
+ function thump(t,amp=.18){const o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(70,t+.08);const g=ctx.createGain();g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.0001,t+.1);o.connect(g).connect(out());o.start(t);o.stop(t+.12)}
+ const go=f=>{if(!on)return;try{init();if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';if(ctx.state!=='running')ctx.resume();f(ctx.currentTime+.005)}catch(e){}};
+ return{
+  pick:()=>go(t=>{crease(t,3,.3);rustle(t+.01,.16,2200,4200,.22)}),
+  flip:()=>go(t=>{rustle(t,.32,900,5200,.3,.9);crease(t+.26,4,.35);thump(t+.3)}),
+  close:()=>go(t=>{rustle(t,.24,4200,1400,.18);crease(t+.2,2,.2)}),
+  toggle:()=>{on=!on;return on}
+ }})();
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const svg=(d,cls='')=>`<svg class="${cls}" viewBox="-5 -5 58 58" aria-hidden="true"><path d="${d}"/></svg>`;
+(window.requestIdleCallback||setTimeout)(()=>O.forEach(o=>{new Image().src='ods/'+o[0]+'.webp'}));
+
+const $=id=>document.getElementById(id);
+const UFS=[["AC","Acre"],["AL","Alagoas"],["AP","Amapá"],["AM","Amazonas"],["BA","Bahia"],["CE","Ceará"],["DF","Distrito Federal"],["ES","Espírito Santo"],["GO","Goiás"],["MA","Maranhão"],["MT","Mato Grosso"],["MS","Mato Grosso do Sul"],["MG","Minas Gerais"],["PA","Pará"],["PB","Paraíba"],["PR","Paraná"],["PE","Pernambuco"],["PI","Piauí"],["RJ","Rio de Janeiro"],["RN","Rio Grande do Norte"],["RS","Rio Grande do Sul"],["RO","Rondônia"],["RR","Roraima"],["SC","Santa Catarina"],["SP","São Paulo"],["SE","Sergipe"],["TO","Tocantins"]];
+UFS.forEach(([s,n])=>{const o=document.createElement('option');o.value=s;o.textContent=n;$('uf').appendChild(o)});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+
+// ===== dados compartilhados (ranking) =====
+let DB=null,UID=null;
+(async()=>{try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);DB=db;if(user){UID=await user.id()}}catch(e){DB=null}})();
+
+// ===== cadastro =====
+const saved=ls.get('enactus_player');
+if(saved){$('name').value=saved.name||'';$('email').value=saved.email||'';$('uf').value=saved.uf||''}
+let player=null;
+function fieldErr(id,msg){const f=$(id);f.classList.toggle('err',!!msg);f.querySelector('.msg').textContent=msg||''}
+['name','email','uf'].forEach(k=>$(k).addEventListener('input',()=>fieldErr('f-'+k,'')));
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const name=$('name').value.trim(),email=$('email').value.trim(),uf=$('uf').value;let ok=true;
+  if(name.length<2){fieldErr('f-name','Digite como quer ser chamado(a).');ok=false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fieldErr('f-email','Digite um email válido.');ok=false}
+  if(!uf){fieldErr('f-uf','Escolha o seu estado.');ok=false}
+  if(!ok){(document.querySelector('.field.err input,.field.err select')||{}).focus?.();return}
+  player={name,email,uf};ls.set('enactus_player',player);
+  saveLead();sendLogin();startGame();
+});
+async function saveLead(){if(!DB||!UID)return;try{await DB.doc('leads/'+UID).set({name:player.name,email:player.email,uf:player.uf,at:new Date().toISOString()})}catch(e){}}
+
+// ===== quiz =====
+const TIME=15;let Q=[],qi=0,points=0,correct=0,got=[],answered=false,tStart=0,tRAF=0,tTimeout=0;
+function startGame(){Q=shuffle([...O.keys()]);qi=0;points=0;correct=0;got=[];
+  $('who').innerHTML=esc(player.name)+' <span>· '+esc(player.uf)+'</span>';$('pts').textContent='0';show('s-quiz');ask()}
+function ask(){answered=false;const i=Q[qi];
+  $('qn').textContent=(qi+1)+'/17';$('progbar').style.width=(qi/17*100)+'%';$('fb').textContent='';
+  const qc=$('qcard');qc.classList.remove('shake');qc.style.visibility='';qc.style.animation='none';void qc.offsetWidth;qc.style.animation='';
+  qc.innerHTML=`<span class="no">${String(qi+1).padStart(2,'0')}</span>`+svg(P[i])+'<div class="timer"><i id="tbar"></i></div>';
+  const opts=shuffle([i,...shuffle([...O.keys()].filter(k=>k!==i)).slice(0,3)]);
+  const box=$('opts');box.innerHTML='';
+  opts.forEach((k,n)=>{const b=document.createElement('button');b.className='opt';b.dataset.k=k;b.innerHTML=`<b>${'ABCD'[n]}</b><span>ODS ${O[k][0]} · ${esc(O[k][1])}</span>`;b.onclick=()=>answer(k,b);box.appendChild(b)});
+  tStart=performance.now();cancelAnimationFrame(tRAF);clearTimeout(tTimeout);
+  const tb=()=>{const p=Math.max(0,1-(performance.now()-tStart)/(TIME*1000));const el=$('tbar');if(el)el.style.transform=`scaleX(${p})`;if(p>0&&!answered)tRAF=requestAnimationFrame(tb)};tb();
+  tTimeout=setTimeout(()=>{if(!answered)answer(-1,null)},TIME*1000);
+}
+function answer(k,btn){if(answered)return;answered=true;clearTimeout(tTimeout);cancelAnimationFrame(tRAF);
+  const i=Q[qi],els=[...document.querySelectorAll('.opt')];els.forEach(e=>e.disabled=true);
+  const right=els.find(e=>+e.dataset.k===i);right.classList.add('right');
+  if(k===i){const left=Math.max(0,1-(performance.now()-tStart)/(TIME*1000));const gain=100+Math.round(50*left);
+    points+=gain;correct++;got.push(i);$('pts').textContent=points;
+    const r=btn.getBoundingClientRect();const f=document.createElement('div');f.className='float';f.textContent='+'+gain;f.style.left=(r.right-90)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200);
+    $('fb').innerHTML='Acertou! <span class="y">+'+gain+' pontos</span> e uma carta nova.';
+    setTimeout(()=>reveal(i,$('qcard'),'quiz',gain),550);
+  }else{if(btn)btn.classList.add('wrong');$('qcard').classList.add('shake');SFX.close();
+    $('fb').innerHTML=(k===-1?'O tempo acabou. ':'Quase! ')+'Esse é o símbolo da <span class="y">ODS '+O[i][0]+' · '+esc(O[i][1])+'</span>.';
+    setTimeout(next,1900)}
+}
+function next(){qi++;if(qi<17)ask();else finish()}
+
+// ===== carta grande (mesma animação do site) =====
+let big=null,from=null,busy=false,mode='';const veil=$('veil'),closeB=$('close'),ctr=$('controls');
+function layout(){const mob=innerWidth<860,gap=mob?16:28,top=mob?72:28,bottom=mob?24:32,ch=ctr.offsetHeight||110;
+  const w=Math.min(mob?360:380,innerWidth-36);big.style.width=w+'px';big.style.minHeight=Math.round(w*(mob?1.25:1.36))+'px';
+  big.classList.remove('tight','tighter');let h=big.offsetHeight;const VH=Math.min(innerHeight,(window.visualViewport||{}).height||innerHeight,document.documentElement.clientHeight||innerHeight);const room=VH-top-bottom-gap-ch;
+  if(h>room){big.classList.add('tight');h=big.offsetHeight}
+  if(h>room){big.classList.add('tighter');big.style.minHeight='0px';h=big.offsetHeight}
+  const x=(innerWidth-w)/2,y=Math.max(top,top+(room-h)/2);big.style.left=x+'px';big.style.top=y+'px';ctr.style.top=(y+h+gap)+'px';return{w,h,x,y}}
+function setControls(m,gain){
+  if(m==='quiz'){$('ask').innerHTML='<span class="m">+'+gain+' pontos</span> · Carta coletada ('+got.length+'/17)';
+    $('btns').innerHTML='<button class="btn" id="cbtn">'+(qi<16?'Próxima pergunta':'Ver meu resultado')+'</button>'}
+  else{$('ask').innerHTML='E hoje, o que você estuda serve para que<span class="m">(m)</span>?';
+    $('btns').innerHTML='<button class="ghost" id="cbtn">Fechar</button><a class="btn" href="https://enactus.org.br/" target="_blank" rel="noopener">Quero participar</a>'}
+  $('cbtn').onclick=close}
+function reveal(i,el,m,gain){
+  if(busy||big)return;busy=true;from=el;mode=m;SFX.pick();
+  const [n,ods,you,serve,en]=O[i],R=el.getBoundingClientRect();setControls(m,gain);
+  el.style.visibility='hidden';
+  big=document.createElement('div');big.className='big';big.setAttribute('role','dialog');big.setAttribute('aria-modal','true');big.setAttribute('aria-label','ODS '+n+': '+ods);
+  big.innerHTML=`<div class="inner"><div class="face bk">${svg(P[i])}<img class="col" src="ods/${n}.webp" alt=""></div><div class="face fr">${svg(P[i],'mark')}
+    <div class="head"><span class="n">${n}</span>${svg(P[i],'sym')}</div><span class="ods">Seu papel no mundo: ODS ${n}<br><em>${ods}</em></span>
+    <div class="pot"><small>Seu potencial:</small><h2>${you}</h2></div><div class="info"><div><small>Sua educação pode servir para</small><p><strong>${serve}</strong></p></div><div><small>Use isso na Enactus</small><p>${en}</p></div></div></div></div>`;
+  document.body.appendChild(big);const T=layout();const s=R.width/T.w;
+  big.animate([{transform:`translate(${R.left-T.x}px,${R.top-T.y}px) scale(${s})`,transformOrigin:'0 0'},{transform:'translate(0,0) scale(1.06)',transformOrigin:'0 0',offset:.75},{transform:'none',transformOrigin:'0 0'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>{
+    setTimeout(()=>{big.classList.add('flip');SFX.flip();
+    setTimeout(()=>{ctr.classList.add('on');closeB.classList.add('on');busy=false;$('cbtn').focus()},280)},180)};
+  setTimeout(()=>big&&big.classList.add('color'),120);veil.classList.add('on');
+}
+function close(){if(!big||busy)return;busy=true;
+  ctr.classList.remove('on');closeB.classList.remove('on');big.classList.remove('flip');SFX.close();
+  setTimeout(()=>{from.style.visibility='';const R=from.getBoundingClientRect(),T=big.getBoundingClientRect(),s=R.width/T.width;from.style.visibility='hidden';
+    big.animate([{transform:'none',transformOrigin:'0 0'},{transform:`translate(${R.left-T.left}px,${R.top-T.top}px) scale(${s})`,transformOrigin:'0 0'}],{duration:400,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).onfinish=()=>{
+      big.remove();big=null;from.style.visibility='';busy=false;if(mode==='quiz')next();else from.focus({preventScroll:true})};
+    veil.classList.remove('on')},280)}
+veil.onclick=close;closeB.onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('resize',()=>{if(big&&!busy)layout()});
+
+
+// ===== envio para o Google Forms (planilha "Enactus Quiz ODS — Cadastros") =====
+const GF='https://docs.google.com/forms/d/e/1FAIpQLSePiFTwYCbrmMeN8duBmjYud79YQxR4xgbpCc70-x8yyWnD6w/formResponse';
+function sendForm(){const f={'entry.2014572132':player.name,'entry.1374012455':player.email,'entry.974697769':player.uf,'entry.1244917183':String(points),'entry.230596806':correct+'/17'};
+  try{fetch(GF,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()}).catch(()=>viaIframe(f))}catch(e){viaIframe(f)}}
+function sendLogin(){const f={'entry.2014572132':player.name,'entry.1374012455':player.email,'entry.974697769':player.uf,'entry.1244917183':'login','entry.230596806':'-'};
+  try{fetch(GF,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()}).catch(()=>viaIframe(f))}catch(e){viaIframe(f)}}
+function viaIframe(f){try{let ifr=document.getElementById('gfsink');if(!ifr){ifr=document.createElement('iframe');ifr.name='gfsink';ifr.id='gfsink';ifr.hidden=true;document.body.appendChild(ifr)}
+  const fm=document.createElement('form');fm.action=GF;fm.method='POST';fm.target='gfsink';fm.hidden=true;
+  Object.entries(f).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)});document.body.appendChild(fm);fm.submit();setTimeout(()=>fm.remove(),2000)}catch(e){}}
+// ===== fim + ranking =====
+let rankUF=[],rankBR=[],tab='uf',online=false;
+async function finish(){$('progbar').style.width='100%';
+  $('endpts').textContent=points;$('endinfo').textContent=correct+' de 17 símbolos · '+points+' pontos';
+  $('endmsg').textContent=correct>=14?'Você conhece as ODS de cor. Agora é colocar esse conhecimento para servir a alguém.':correct>=8?'Você já reconhece boa parte das ODS. Cada carta mostra um caminho para o que você estuda.':'Cada símbolo é uma causa esperando por gente como você. Clique nas suas cartas e descubra por onde começar.';
+  $('t-uf').textContent=UFS.find(u=>u[0]===player.uf)[1];
+  buildBelt();show('s-end');sendForm();
+  const me={name:player.name,uf:player.uf,points,correct,at:new Date().toISOString()};
+  // ranking local (sempre)
+  let local=ls.get('enactus_rank_local')||[];local.push(me);local=local.sort((a,b)=>b.points-a.points).slice(0,300);ls.set('enactus_rank_local',local);
+  rankBR=local;online=false;renderRank();
+  if(DB&&UID){try{
+      const ref=DB.doc('scores/'+UID);const prev=await ref.get();
+      if(!prev.exists||(prev.data().points||0)<points)await ref.set(me);
+      const snap=await DB.collection('scores').orderBy('points','desc').limit(500).get();
+      rankBR=snap.docs.map(d=>Object.assign({id:d.id},d.data()));online=true;renderRank();
+    }catch(e){renderRank()}}
+}
+function renderRank(){
+  const list=(tab==='uf'?rankBR.filter(r=>r.uf===player.uf):rankBR);
+  const isMe=r=>online?(r.id===UID):(r.name===player.name&&r.points===points&&r.uf===player.uf);
+  const pos=list.findIndex(isMe);
+  $('mypos').innerHTML=pos>=0?'Você está em <b>'+(pos+1)+'º lugar</b> '+(tab==='uf'?'no ranking do seu estado':'no Brasil')+'.':'';
+  const ol=$('ranklist');ol.innerHTML='';
+  const top=list.slice(0,10);if(pos>=10)top.push(list[pos]);
+  top.forEach(r=>{const li=document.createElement('li');if(isMe(r))li.className='me';const p=list.indexOf(r)+1;
+    li.innerHTML=`<span class="p">${p}</span><span class="nm"></span><span class="sc">${Number(r.points)||0}</span>`;
+    li.querySelector('.nm').textContent=String(r.name||'').slice(0,24);const sm=document.createElement('small');sm.textContent=String(r.uf||'');li.querySelector('.nm').appendChild(sm);ol.appendChild(li)});
+  if(!top.length)ol.innerHTML='<li><span class="p">–</span><span class="nm">Ninguém pontuou aqui ainda.</span><span></span></li>';
+  $('ranknote').textContent=online?'Ranking ao vivo com todos os jogadores. Vale a sua melhor pontuação.':'Ranking dos jogos feitos neste aparelho.';
+}
+$('t-uf').onclick=()=>{tab='uf';$('t-uf').setAttribute('aria-selected','true');$('t-br').setAttribute('aria-selected','false');renderRank()};
+$('t-br').onclick=()=>{tab='br';$('t-br').setAttribute('aria-selected','true');$('t-uf').setAttribute('aria-selected','false');renderRank()};
+$('again').onclick=()=>startGame();
+
+function buildBelt(){const tr=$('track');tr.innerHTML='';
+  $('beltinfo').textContent=got.length?got.length+' de 17 · clique para abrir':'';
+  const lane=tr.parentElement;let em=$('beltempty');if(!em){em=document.createElement('p');em.id='beltempty';em.className='empty';em.textContent='Nenhuma carta desta vez. Jogue de novo e colecione as 17.';lane.after(em)}
+  lane.hidden=!got.length;em.hidden=!!got.length;if(!got.length)return;
+  const list=[...got].sort((a,b)=>a-b);let reps=Math.max(2,Math.ceil(12/list.length));if(reps%2)reps++;
+  for(let r=0;r<reps;r++)list.forEach(i=>{const b=document.createElement('button');b.className='mini';if(r>=reps/2)b.setAttribute('aria-hidden','true'),b.tabIndex=-1;
+    b.setAttribute('aria-label','Abrir carta ODS '+O[i][0]+': '+O[i][1]);
+    b.innerHTML=`<span class="n">${O[i][0]}</span>${svg(P[i])}<em>${O[i][1]}</em>`;b.onclick=()=>reveal(i,b,'gallery');tr.appendChild(b)});
+  tr.style.setProperty('--dur',(list.length*reps*2.2)+'s');
+}
+// luz que segue o cursor devagar = profundidade
+(()=>{const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;const app=document.querySelector('.app');let tx=82,ty=42,x=82,y=42;
+ addEventListener('pointermove',e=>{if(reduce)return;tx=60+e.clientX/innerWidth*35;ty=25+e.clientY/innerHeight*40});
+ if(matchMedia('(hover:none)').matches){let t0=performance.now();setInterval(()=>{const k=(performance.now()-t0)/1000;tx=50+Math.sin(k*.35)*25;ty=45+Math.cos(k*.27)*15},50)}
+ let raf=0;const loop=()=>{x+=(tx-x)*.05;y+=(ty-y)*.05;app.style.setProperty('--lx',x.toFixed(2)+'%');app.style.setProperty('--ly',y.toFixed(2)+'%');raf=(Math.abs(tx-x)+Math.abs(ty-y)>.05&&!document.hidden)?requestAnimationFrame(loop):0};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};addEventListener('pointermove',kick,{passive:true});setInterval(kick,60);})();
+</script>
+</body>
+</html>
